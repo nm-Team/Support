@@ -20,6 +20,7 @@ index: 1
 
 - [群组功能管理权限](../group/admin-rights-and-features.md)允许群主调整不同功能的管理权限。
 - [“骚扰消息拦截”](../group/moderation/anti-spam.md)提供自定义骚扰规则。
+- [“封禁申诉”](../group/moderation/action-log.md#%E5%A4%84%E7%90%86%E5%B0%81%E7%A6%81%E7%94%B3%E8%AF%89)允许群组管理员填写自定义“处理理由”，向申请人说明处理决定。启用和处理申诉本身无需订阅。
 - [“自定义指令列表”](../group/configuration/commands.md)允许调整群组输入框的指令菜单。
 - [“呼叫群组管理员”](../group/moderation/call-administrators.md)提供自定义关键词和私信通知等选项。
 - [删除成员最近消息](../group/moderation/member-actions.md#%E6%B8%85%E7%90%86%E6%9C%80%E8%BF%91%E6%B6%88%E6%81%AF)可配合封禁、禁言、移出或警告使用。
