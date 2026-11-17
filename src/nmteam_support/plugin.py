@@ -5,6 +5,7 @@ from __future__ import annotations
 from hashlib import sha256
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urljoin
 
 from mkdocs.config.base import Config
 from mkdocs.config.defaults import MkDocsConfig
@@ -23,6 +24,7 @@ from nmteam_support.contributing import (
 from nmteam_support.icon_elements import render_portable_markdown
 from nmteam_support.image_pipeline import RASTER_SUFFIXES, optimize_assets
 from nmteam_support.index import render_index_body, render_index_page, render_portable_index_page
+from nmteam_support.knowledge import KnowledgeManifestError, write_knowledge_manifest
 from nmteam_support.llms import render_llms_txt
 from nmteam_support.minify import render_minified_html
 from nmteam_support.models import DocEntry
@@ -45,6 +47,7 @@ class SupportPlugin(BasePlugin[SupportPluginConfig]):
         self._directories: dict[str, ScannedDir] = {}
         self._entries: dict[str, DocEntry] = {}
         self._revisions: dict[str, PageRevision] = {}
+        self._knowledge_urls: dict[str, str] = {}
         self._command: Literal["build", "gh-deploy", "serve"] = "build"
 
     def on_startup(self, *, command: Literal["build", "gh-deploy", "serve"], dirty: bool) -> None:
@@ -109,6 +112,15 @@ class SupportPlugin(BasePlugin[SupportPluginConfig]):
                 "llms.txt",
                 content=render_llms_txt(self._catalog.root, config.site_url or ""),
             )
+        )
+        self._knowledge_urls = (
+            {
+                file.src_uri: urljoin(config.site_url.rstrip("/") + "/", file.url)
+                for file in files
+                if file.src_uri in self._catalog.pages and file.is_documentation_page()
+            }
+            if config.site_url
+            else {}
         )
         return files
 
@@ -195,6 +207,12 @@ class SupportPlugin(BasePlugin[SupportPluginConfig]):
             )
         if self._command != "serve" and self._catalog is not None:
             _write_markdown_copies(self._catalog, self._directories, self._entries, config)
+            try:
+                write_knowledge_manifest(
+                    self._catalog, self._knowledge_urls, root, Path(config.site_dir)
+                )
+            except KnowledgeManifestError as error:
+                raise PluginError(str(error)) from error
 
 
 def _project_root(config: MkDocsConfig) -> Path:
