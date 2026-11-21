@@ -31,6 +31,8 @@ index: 1
 
 如果你已经[绑定 nmTeam 账号](authorization.md#%E7%BB%91%E5%AE%9A-nmteam-%E8%B4%A6%E5%8F%B7)，也可以选择“通过 nmTeam 账号登录”。尚未绑定的 nmTeam 账号不能用来登录 nmBot 面板。
 
+如果你在登录前打开了“设置”，可以在“账号”中点按“返回登录”。
+
 <span id="panel"></span>
 
 ### 通过 `/panel` 指令打开 { #通过-panel-指令打开 }
